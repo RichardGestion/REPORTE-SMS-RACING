@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMS · Reporte de Seguridad Operacional — Racing Wekrs Services, C.A.</title>
+<style>
+:root{--primario:#0B3D6B;--secund:#1F4E79;--suave:#EAF1F8;--borde:#8FA9C4;--gris:#6B7785;--rojo:#C0392B;--ambar:#F1C40F;--verde:#27AE60;--sombra:0 2px 10px rgba(11,61,107,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1c2b36;background:#f4f7fa}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header.top{background:var(--primario);color:#fff;padding:14px 0;box-shadow:var(--sombra)}
+.top-in{max-width:980px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top-in img{height:52px;background:#fff;border-radius:6px;padding:4px}
+.top-txt h1{font-size:17px}.top-txt p{font-size:12px;opacity:.9;margin-top:3px}
+.badge{margin-left:auto;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:5px 12px;font-size:11px;font-weight:bold}
+.card{background:#fff;border:1px solid var(--borde);border-radius:8px;padding:18px;margin:16px 0;box-shadow:var(--sombra)}
+.card h2{font-size:15px;color:var(--primario);border-bottom:2px solid var(--suave);padding-bottom:8px;margin-bottom:14px;text-transform:uppercase;letter-spacing:.4px}
+.card h3{font-size:13px;color:var(--secund);margin:16px 0 8px;text-transform:uppercase}
+p.lead{font-size:13.5px;color:#33475b}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:700px){.g2,.g3{grid-template-columns:1fr}}
+label{display:block;font-size:12.5px;font-weight:bold;color:var(--secund);margin-bottom:5px}
+label .req{color:var(--rojo)}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--borde);border-radius:5px;font-family:inherit;font-size:14px;background:#fff;color:#1c2b36}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primario);box-shadow:0 0 0 3px rgba(11,61,107,.12)}
+textarea{resize:vertical;min-height:110px}
+small.hint{display:block;font-size:11.5px;color:var(--gris);margin-top:4px;font-weight:normal}
+.opts{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(max-width:700px){.opts{grid-template-columns:1fr}}
+.opt{border:2px solid var(--borde);border-radius:8px;padding:14px;cursor:pointer;background:#fff;transition:.15s;position:relative}
+.opt:hover{border-color:var(--secund);background:var(--suave)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt.sel{border-color:var(--primario);background:var(--suave);box-shadow:inset 0 0 0 1px var(--primario)}
+.opt b{display:block;font-size:14px;color:var(--primario);margin-bottom:4px}
+.opt span{font-size:12px;color:#4a5b6b;display:block}
+.opt .tag{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:bold;padding:2px 8px;border-radius:10px;color:#fff}
+.tag.vol{background:var(--verde)}.tag.obl{background:var(--rojo)}.tag.cli{background:var(--secund)}.tag.int{background:var(--primario)}
+.notice{border-left:5px solid var(--verde);background:#EAF7EF;padding:12px 14px;border-radius:5px;font-size:13px;margin:14px 0}
+.notice.warn{border-left-color:var(--ambar);background:#FEF9E7}
+.notice.danger{border-left-color:var(--rojo);background:#FDEDEC}
+.notice b{color:var(--primario)}
+.chk{display:flex;align-items:flex-start;gap:9px;font-size:13px;margin:8px 0}
+.chk input{width:auto;margin-top:3px;flex:0 0 auto}
+.chk label{margin:0;font-weight:normal;color:#33475b;font-size:13px}
+button{font-family:inherit;font-size:15px;font-weight:bold;border:none;border-radius:6px;padding:13px 26px;cursor:pointer;transition:.15s}
+.btn-send{background:var(--primario);color:#fff;width:100%}
+.btn-send:hover:not(:disabled){background:var(--secund)}
+.btn-send:disabled{opacity:.6;cursor:not-allowed}
+.btn-sec{background:#fff;color:var(--primario);border:1px solid var(--borde);font-size:13px;padding:9px 16px}
+.btn-tax{background:var(--secund);color:#fff;font-size:13px;padding:10px 18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.spinner{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#estado{margin-top:14px;padding:14px;border-radius:6px;font-size:13.5px;display:none}
+#estado.ok{display:block;background:#EAF7EF;border:1px solid var(--verde);color:#14663c}
+#estado.err{display:block;background:#FDEDEC;border:1px solid var(--rojo);color:#8e2b20}
+#estado.load{display:block;background:var(--suave);border:1px solid var(--borde);color:var(--primario)}
+.acuse{background:#fff;border:2px solid var(--verde);border-radius:8px;padding:18px;margin-top:14px}
+.acuse .id{font-family:'Courier New',monospace;font-size:19px;font-weight:bold;color:var(--primario);letter-spacing:1px}
+.counter{font-size:11px;color:var(--gris);text-align:right;margin-top:3px}
+.hidden{display:none!important}
+footer{background:var(--primario);color:#fff;font-size:11.5px;padding:16px 0;margin-top:24px}
+footer .in{max-width:980px;margin:0 auto;padding:0 16px}
+.hp{position:absolute;left:-9999px;opacity:0;height:0}
+.files{font-size:12px;color:var(--gris);margin-top:6px}
+/* matriz */
+.mx{display:grid;grid-template-columns:70px repeat(5,1fr);gap:3px;font-size:11px;margin-top:10px}
+.mx div{padding:7px 2px;text-align:center;border-radius:3px;font-weight:bold}
+.mx .hd{background:var(--primario);color:#fff}
+.mx .i{background:var(--rojo);color:#fff}.mx .t{background:var(--ambar);color:#1c2b36}.mx .a{background:var(--verde);color:#fff}
+.mx .hit{outline:3px solid #0B3D6B;outline-offset:-3px;transform:scale(1.06)}
+.rbox{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;margin-top:12px}
+.rbox div{padding:10px;border-radius:6px;text-align:center;border:1px solid var(--borde);background:var(--suave)}
+.rbox .lbl{font-size:10.5px;font-weight:bold;color:var(--secund)}
+.rbox .val{font-size:22px;font-weight:bold;color:var(--primario);line-height:1.2}
+/* modal taxonomía */
+.ov{position:fixed;inset:0;background:rgba(11,61,107,.6);display:none;z-index:99;padding:16px;overflow:auto}
+.ov.on{display:block}
+.modal{max-width:900px;margin:24px auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.modal header{background:var(--primario);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.modal header b{font-size:15px}
+.modal header button{margin-left:auto;background:rgba(255,255,255,.2);color:#fff;padding:6px 12px;font-size:13px}
+.modal .body{padding:16px;max-height:70vh;overflow:auto}
+.taxgrp{margin-bottom:16px;border:1px solid var(--borde);border-radius:6px;overflow:hidden}
+.taxgrp>b{display:block;background:var(--secund);color:#fff;padding:8px 12px;font-size:12.5px;letter-spacing:.3px}
+.taxitem{display:flex;gap:10px;padding:8px 12px;border-top:1px solid #e6ecf3;cursor:pointer;font-size:13px;align-items:flex-start}
+.taxitem:hover{background:var(--suave)}
+.taxitem code{background:var(--suave);border:1px solid var(--borde);border-radius:4px;padding:1px 6px;font-size:11.5px;font-weight:bold;color:var(--primario);flex:0 0 auto}
+#taxSel{background:#EAF7EF;border:1px solid var(--verde);border-radius:6px;padding:10px 12px;font-size:13px;margin-top:10px}
+#taxBusc{margin-bottom:12px}
+@media print{header.top,footer,.actions,.opt:not(.sel),.ov{display:none}.card{box-shadow:none;border:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+  <img src="logo.png" alt="Racing Wekrs Services" onerror="this.style.display='none'">
+  <div class="top-txt">
+    <h1>SISTEMA DE GESTIÓN DE LA SEGURIDAD OPERACIONAL</h1>
+    <p>Racing Wekrs Services, C.A. · RIF J-41270820 · CESEA-048 · Aeropuerto Internacional Arturo Michelena</p>
+  </div><span class="badge">CANAL OFICIAL SMS</span>
+</div></header>
+
+<div class="wrap">
+  <div class="card">
+    <h2>Reporte de seguridad operacional</h2>
+    <p class="lead">Canal para <b>clientes, explotadores aéreos, pasajeros y personal interno</b>. Su reporte alimenta la identificación de peligros y la gestión de riesgos de los servicios de handling, FBO y mantenimiento de GSE.</p>
+    <div class="notice"><b>Reportar es seguro.</b> El reporte voluntario es <b>confidencial y no punitivo</b>. Puede reportar de forma <b>anónima</b>. Retroalimentación en un máximo de <b>15 días hábiles</b>.</div>
+    <div class="notice danger"><b>Emergencia en curso:</b> este formulario <u>no es un canal de emergencia</u>. Ante fuego, lesionado, derrame o amenaza activa, llame de inmediato a la Coordinación de SMS o al Ejecutivo Responsable y active el PRE.</div>
+  </div>
+
+  <form id="frm" novalidate>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="card">
+      <h2>1 · Tipo de reporte</h2>
+      <div class="opts" id="optsTipo">
+        <label class="opt sel"><input type="radio" name="tipo" value="VOLUNTARIO" checked>
+          <b>Reporte voluntario</b><span>Peligro, condición insegura, casi-accidente o sugerencia. No requiere que haya ocurrido un evento.</span><span class="tag vol">CONFIDENCIAL · NO PUNITIVO</span></label>
+        <label class="opt"><input type="radio" name="tipo" value="OBLIGATORIO">
+          <b>Notificación obligatoria</b><span>Accidente, incidente grave, defecto importante u otro suceso notificable a la A.A.</span><span class="tag obl">NOTIFICABLE A LA A.A.</span></label>
+      </div>
+      <div class="notice warn hidden" id="avisoObl"><b>Notificación obligatoria.</b> Se notifica a la Autoridad Aeronáutica de inmediato y por escrito dentro de <b>72 horas</b>. <b>Preserve la escena y la evidencia.</b></div>
+    </div>
+
+    <div class="card">
+      <h2>2 · Quién reporta</h2>
+      <div class="opts" id="optsOrigen">
+        <label class="opt sel"><input type="radio" name="origen" value="CLIENTE" checked>
+          <b>Cliente / usuario externo</b><span>Explotador aéreo, tripulante, pasajero, proveedor o visitante.</span><span class="tag cli">EXTERNO</span></label>
+        <label class="opt"><input type="radio" name="origen" value="INTERNO">
+          <b>Personal interno de Racing</b><span>Plataforma, GSE, despacho, administración y supervisión.</span><span class="tag int">INTERNO</span></label>
+      </div>
+      <h3>Identificación</h3>
+      <div class="chk" id="wrapAnon"><input type="checkbox" id="anonimo"><label for="anonimo"><b>Deseo reportar de forma anónima.</b> No se registrarán datos que permitan identificarle. Sin identificación no podremos enviarle retroalimentación individual.</label></div>
+      <div id="camposId"><div class="grid g2">
+        <div><label for="nombre">Nombre y apellido <span class="req">*</span></label><input id="nombre" name="nombre" maxlength="90" autocomplete="name"></div>
+        <div id="wrapCi" class="hidden"><label for="ci">Cédula de identidad <span class="req">*</span></label><input id="ci" name="ci" maxlength="20" placeholder="V-00.000.000"></div>
+        <div id="wrapEmpresa"><label for="empresa">Empresa / explotador aéreo</label><input id="empresa" name="empresa" maxlength="90"></div>
+        <div><label for="cargo" id="lblCargo">Condición <span class="req">*</span></label><select id="cargo" name="cargo"></select></div>
+        <div><label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" maxlength="90" autocomplete="email"><small class="hint">Opcional. Solo para responder su reporte.</small></div>
+        <div><label for="telefono">Teléfono de contacto</label><input id="telefono" name="telefono" maxlength="25" autocomplete="tel"></div>
+        <div id="wrapSup" class="hidden"><label for="supervisor">Supervisor inmediato</label><input id="supervisor" name="supervisor" maxlength="90"></div>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <h2>3 · El suceso o peligro</h2>
+      <div class="grid g2">
+        <div><label for="fechaHora">Fecha y hora del suceso <span class="req">*</span></label><input id="fechaHora" name="fechaHora" type="datetime-local"></div>
+        <div><label for="ubicacion">Ubicación <span class="req">*</span></label><select id="ubicacion" name="ubicacion">
+          <option value="">— Seleccione —</option><option>Plataforma / posición de estacionamiento</option><option>Área de parqueo y mantenimiento de GSE</option><option>Área de movimiento (calles de rodaje / acceso)</option><option>Base Fija (FBO) / atención de pasajeros</option><option>Despacho de vuelo / oficina de operaciones</option><option>Terminal / sala de espera</option><option>Oficinas administrativas</option><option>Otra (indicar en la descripción)</option></select></div>
+        <div><label for="equipo">Equipo, aeronave o instalación involucrada</label><input id="equipo" name="equipo" maxlength="120" placeholder="Ej.: montacargas N.° 2, matrícula"></div>
+        <div><label for="vuelo">N.° de vuelo / matrícula</label><input id="vuelo" name="vuelo" maxlength="40"></div>
+      </div>
+
+      <h3>Clasificación taxonómica del peligro</h3>
+      <button type="button" class="btn-tax" id="btnTax">SELECCIONAR PELIGRO DE LA TAXONOMÍA (HANDLING · FBO · GSE)</button>
+      <div id="taxSel" class="hidden"></div>
+      <input type="hidden" id="taxonomiaCodigo" name="taxonomiaCodigo">
+      <input type="hidden" id="taxonomiaNombre" name="taxonomiaNombre">
+      <small class="hint">La taxonomía agrupa los peligros propios de los servicios de handling, FBO y mantenimiento de GSE. Al seleccionar, se completa la naturaleza del peligro y se añade el código al reporte.</small>
+
+      <div style="margin-top:12px">
+        <label for="descripcion">Descripción de lo ocurrido o de la condición observada <span class="req">*</span></label>
+        <textarea id="descripcion" name="descripcion" maxlength="4000" placeholder="Qué vio, qué pasó, dónde y cuándo. Secuencia de los hechos con el mayor detalle posible. Mínimo 30 caracteres."></textarea>
+        <div class="counter"><span id="cnt">0</span> / 4000</div>
+      </div>
+
+      <div class="grid g2" style="margin-top:12px">
+        <div><label for="consecuencia">Consecuencia observada o potencial <span class="req">*</span></label><select id="consecuencia" name="consecuencia">
+          <option value="">— Seleccione —</option><option>Sin consecuencia — condición latente detectada</option><option>Pocas consecuencias / molestia operacional</option><option>Limitación operacional, uso de procedimientos de emergencia (incidente leve)</option><option>Reducción significativa de márgenes de seguridad</option><option>Lesión grave o daño importante al equipo</option><option>Lesión fatal o pérdida / daño mayor de aeronave</option></select></div>
+        <div><label for="tipoPeligro">Naturaleza del peligro</label><select id="tipoPeligro" name="tipoPeligro">
+          <option value="">— Seleccione —</option><option>Técnico (equipo, GSE, aeronave, instalación)</option><option>Humano / factores humanos</option><option>Organizacional (procedimiento, gestión, documentación)</option><option>Ambiental / natural (fauna, meteorología, FOD)</option><option>Operacional (handling / FBO)</option><option>Seguridad / AVSEC</option><option>Económico / recursos</option><option>No determinada</option></select></div>
+      </div>
+      <div class="grid g3" style="margin-top:12px">
+        <div><label for="lesionados">¿Personas lesionadas?</label><select id="lesionados" name="lesionados"><option>No</option><option>Sí — leve</option><option>Sí — grave</option><option>Sí — fatal</option></select></div>
+        <div><label for="dano">¿Daño a aeronave o equipo?</label><select id="dano" name="dano"><option>No</option><option>Sí — menor</option><option>Sí — importante</option><option>Sí — mayor / pérdida</option></select></div>
+        <div><label for="frecuencia">¿Ha ocurrido antes?</label><select id="frecuencia" name="frecuencia"><option>No lo sé</option><option>Primera vez que lo observo</option><option>Ha ocurrido algunas veces</option><option>Ocurre con frecuencia</option></select></div>
+      </div>
+      <div style="margin-top:12px"><label for="accionInmediata">Acción inmediata tomada</label><textarea id="accionInmediata" name="accionInmediata" maxlength="1500" style="min-height:80px"></textarea></div>
+      <div style="margin-top:12px"><label for="sugerencia">Sugerencia para evitar que se repita</label><textarea id="sugerencia" name="sugerencia" maxlength="1500" style="min-height:80px"></textarea></div>
+    </div>
+
+    <div class="card">
+      <h2>4 · Valoración preliminar del riesgo</h2>
+      <p class="lead">Aporte su apreciación de <b>probabilidad</b> y <b>severidad</b>. El sistema calcula el índice y la tolerabilidad con la matriz 5×5 del MSMS. <b>La evaluación definitiva la realiza la Coordinación de SMS.</b></p>
+      <div class="grid g2" style="margin-top:12px">
+        <div><label for="probabilidad">Probabilidad</label><select id="probabilidad" name="probabilidad">
+          <option value="">— Seleccione —</option><option value="5">5 · Frecuente — ha ocurrido muchas veces</option><option value="4">4 · Ocasional — ha ocurrido algunas veces</option><option value="3">3 · Remoto — ha ocurrido rara vez</option><option value="2">2 · Improbable — improbable pero posible</option><option value="1">1 · Extremadamente improbable — casi inconcebible</option></select></div>
+        <div><label for="severidad">Severidad de la consecuencia</label><select id="severidad" name="severidad">
+          <option value="">— Seleccione —</option><option value="A">A · Catastrófico — muerte(s) / pérdida de aeronave</option><option value="B">B · Peligroso — lesión grave / daño importante</option><option value="C">C · Importante — lesión leve / daño moderado</option><option value="D">D · Menor — incidente menor / molestia operacional</option><option value="E">E · Insignificante — sin daño / consecuencias despreciables</option></select></div>
+      </div>
+      <div class="rbox">
+        <div><div class="lbl">ÍNDICE</div><div class="val" id="rIdx">—</div></div>
+        <div><div class="lbl">TOLERABILIDAD</div><div class="val" id="rTol" style="font-size:14px">—</div></div>
+        <div style="text-align:left"><div class="lbl">NIVEL DE GESTIÓN COMPETENTE</div><div id="rNiv" style="font-size:12px;margin-top:4px">—</div></div>
+      </div>
+      <div class="mx" id="mx"></div>
+      <div class="notice warn" style="margin-top:12px"><b>Importante.</b> Esta valoración es orientativa. La Coordinación de SMS confirma probabilidad y severidad, decide la tolerabilidad y asigna el nivel de gestión conforme a las secciones 7.4, 7.5 y 4.4 del MSMS.</div>
+    </div>
+
+    <div class="card hidden" id="blkObl">
+      <h2>5 · Datos de notificación obligatoria</h2>
+      <div class="grid g2">
+        <div><label for="clasificacion">Clasificación del suceso <span class="req">*</span></label><select id="clasificacion" name="clasificacion">
+          <option value="">— Seleccione —</option><option>Accidente</option><option>Incidente grave</option><option>Incidente</option><option>Defecto importante de equipo o aeronave</option><option>Contacto / colisión de GSE con aeronave</option><option>Derrame de combustible o material peligroso</option><option>Acto de interferencia ilícita / amenaza</option><option>Otro suceso notificable</option></select></div>
+        <div><label for="fase">Fase de operación</label><select id="fase" name="fase">
+          <option value="">— Seleccione —</option><option>Atención en plataforma / estacionamiento</option><option>Carga / descarga / estiba</option><option>Traslado de pasajeros o tripulación</option><option>Operación de GSE en movimiento</option><option>Despacho / preparación de vuelo</option><option>Mantenimiento de equipo</option><option>Otra</option></select></div>
+        <div><label for="notificadoAA">¿Ya se notificó a la A.A.?</label><select id="notificadoAA" name="notificadoAA"><option>No</option><option>Sí — por teléfono</option><option>Sí — por escrito</option><option>No sé</option></select></div>
+        <div><label for="escena">¿Se preservó la escena?</label><select id="escena" name="escena"><option>Sí</option><option>No</option><option>Parcialmente</option><option>No aplica</option></select></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>6 · Evidencia adjunta (opcional)</h2>
+      <label for="adjuntos">Fotografías o documentos</label>
+      <input type="file" id="adjuntos" accept="image/*,.pdf" multiple>
+      <small class="hint">Hasta 3 archivos · máx. 1,5 MB por archivo · 4 MB total.</small>
+      <div class="files" id="listaArchivos"></div>
+      <div class="notice warn" style="margin-top:12px">No adjunte imágenes de personas lesionadas ni de restos humanos. Esa evidencia se entrega exclusivamente a la autoridad de investigación.</div>
+    </div>
+
+    <div class="card">
+      <h2>7 · Declaración y envío</h2>
+      <div class="chk"><input type="checkbox" id="veraz"><label for="veraz"><b>Declaro que la información suministrada es veraz</b> y corresponde a hechos que observé o conocí directamente. <span class="req">*</span></label></div>
+      <div class="chk"><input type="checkbox" id="acepto"><label for="acepto">Autorizo el tratamiento de estos datos por la Coordinación de Gestión de la Seguridad Operacional de Racing Wekrs Services, C.A., para identificación de peligros, gestión de riesgos e investigación interna, conforme al Manual del SMS. <span class="req">*</span></label></div>
+      <button type="submit" class="btn-send" id="btnEnviar">ENVIAR REPORTE</button>
+      <div id="estado" role="status" aria-live="polite"></div>
+      <div class="actions">
+        <button type="button" class="btn-sec" id="btnReintentar" style="display:none">Reintentar envío pendiente</button>
+        <button type="button" class="btn-tax" id="btnTax2">TAXONOMÍA DE PELIGROS · HANDLING · FBO · GSE</button>
+        <button type="reset" class="btn-sec" id="btnLimpiar">Limpiar formulario</button>
+      </div>
+      <div class="acuse hidden" id="acuse">
+        <b style="color:var(--verde)">REPORTE RECIBIDO</b>
+        <p style="font-size:13px;margin:8px 0">Conserve este número de acuse. El número oficial (serie RV / NP) lo asigna la Coordinación de SMS al cargar el reporte en la Base de Datos.</p>
+        <div class="id" id="acuseId">—</div>
+        <p style="font-size:12.5px;color:var(--gris);margin-top:8px" id="acuseMeta"></p>
+        <div class="actions"><button type="button" class="btn-sec" onclick="window.print()">Imprimir acuse</button></div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="ov" id="ovTax"><div class="modal">
+  <header><b>TAXONOMÍA DE PELIGROS · HANDLING · FBO · GSE</b><button type="button" id="btnCerrarTax">Cerrar</button></header>
+  <div class="body">
+    <input id="taxBusc" placeholder="Buscar peligro… ej.: fuga, caucho, fauna, equipaje, batería">
+    <div id="taxLista"></div>
+  </div>
+</div></div>
+
+<footer><div class="in">
+  <b>RACING WEKRS SERVICES, C.A.</b> · RIF J-41270820 · CESEA-048<br>
+  Canal conforme al Manual del SMS (RWS-MSMS-001), secciones 7.7 y 7.10 · Formatos RWS-S-011 y RWS-S-010.<br>
+  Reporte voluntario: confidencial, no punitivo, con opción de anonimato y retroalimentación en ≤ 15 días hábiles.
+</div></footer>
+
+<script>
+/* ===== CONFIGURACIÓN ===== */
+const CONFIG = {
+  ENDPOINT: "https://script.google.com/macros/s/AKfycbz2d35nGzWCPoe34CO4vZPcV5SE4YTPwt7ZO4txaIpkn6b7Q4fVY6MfI2oypBF4hc_z/exec",
+  DESTINO_VISIBLE: "Coordinación de Gestión de la Seguridad Operacional",
+  MAX_ARCHIVOS: 3, MAX_BYTES_ARCHIVO: 1.5*1024*1024, MAX_BYTES_TOTAL: 4*1024*1024,
+  TIMEOUT_MS: 45000
+};
+
+const CARGOS = {
+  CLIENTE: ["Representante de explotador aéreo / aerolínea","Tripulante (piloto / copiloto / cabina)","Pasajero o usuario del servicio","Personal de Racing Wekrs Services","Proveedor o subcontratista","Personal del aeropuerto / autoridad","Visitante","Otro"],
+  INTERNO: ["Ejecutivo Responsable / Director General","Coordinador de SMS","Suplente del Coordinador de SMS","Coordinación de Estación","Supervisión de Tráfico / Rampa","Supervisión de GSE / Mantenimiento","Operador de GSE / montacargas","Operador de vehículo de traslado","Despachador de vuelo","Personal de atención FBO / pasajeros","Gerencia de Administración","Personal administrativo / apoyo","Brigadista","Otro"]
+};
+
+/* ===== TAXONOMÍA DE PELIGROS ===== */
+const TAXONOMIA = [
+ {g:"TÉCNICO · EQUIPOS DE APOYO TERRESTRE (GSE)", nat:"Técnico (equipo, GSE, aeronave, instalación)", it:[
+  ["TAV-01","Falla de vehículo o equipo durante el servicio al aeródromo"],
+  ["TAV-02","Condición mecánica deficiente: fuga de aceite o fluido hidráulico"],
+  ["TAV-03","Condición mecánica deficiente: cauchos con desgaste, baja presión o daño"],
+  ["TAV-04","Condición mecánica deficiente: frenos, dirección o freno de estacionamiento"],
+  ["TAV-05","Condición mecánica deficiente: batería descargada o falla de encendido"],
+  ["TAV-06","Falla de equipo de izaje, estiba o elevador de carga"],
+  ["TAV-07","Falla de GSE de contacto con aeronave: GPU, PCA, cinta, escalerilla, tractor"],
+  ["TAV-08","Extintor del equipo descargado, vencido o inaccesible"],
+  ["TAV-09","Ausencia o falla de luz estroboscópica o de señalización del equipo"],
+  ["TAV-10","Equipo sin mantenimiento, sin inspección previa o sin registro de chequeo"]]},
+ {g:"TÉCNICO · INSTALACIONES E INFRAESTRUCTURA", nat:"Técnico (equipo, GSE, aeronave, instalación)", it:[
+  ["TIN-01","Instalación eléctrica defectuosa o toma de carga de baterías inadecuada"],
+  ["TIN-02","Superficie de plataforma deteriorada, con baches o pendiente insegura"],
+  ["TIN-03","Superficie contaminada: aceite, combustible, agua o residuos"],
+  ["TIN-04","Iluminación insuficiente en plataforma, parqueo o sala"],
+  ["TIN-05","Falta de infraestructura: tomas eléctricas, agua, señalización, drenajes"],
+  ["TIN-06","Cerco, portón o perímetro vulnerable al ingreso de personas o animales"],
+  ["TIN-07","Ruta de desalojo obstruida, sin señalizar o sin iluminación"]]},
+ {g:"TÉCNICO · MATERIALES Y SUSTANCIAS", nat:"Técnico (equipo, GSE, aeronave, instalación)", it:[
+  ["TMAT-01","Derrame de combustible, aceite o fluido hidráulico"],
+  ["TMAT-02","Manipulación, transporte o almacenamiento incorrecto de mercancías peligrosas"],
+  ["TMAT-03","Mercancía peligrosa no declarada o mal documentada (NOTOC)"],
+  ["TMAT-04","Residuos o material absorbente dispuesto inadecuadamente"]]},
+ {g:"OPERACIONAL · HANDLING EN PLATAFORMA", nat:"Operacional (handling / FBO)", it:[
+  ["HOP-01","Contacto o colisión de GSE con aeronave"],
+  ["HOP-02","Contacto de GSE con otro equipo, instalación o persona"],
+  ["HOP-03","Incumplimiento del procedimiento de aproximación o retiro de aeronave"],
+  ["HOP-04","Error de carga, estiba o sujeción: distribución, sobrecarga, amarre"],
+  ["HOP-05","FOD (objeto extraño) en plataforma o área de movimiento"],
+  ["HOP-06","Circulación indebida: exceso de velocidad, ruta no autorizada, cruce sin autorización"],
+  ["HOP-07","Puerta, escotilla o bodega mal operada; daño por equipo"],
+  ["HOP-08","Aeronave sin calzos, conos o puesta a tierra antes del servicio"],
+  ["HOP-09","Servicio prestado sin autorización del explotador o del comandante de a bordo"],
+  ["HOP-10","Posición de estacionamiento mal asignada u ocupada"]]},
+ {g:"OPERACIONAL · DESPACHO Y DOCUMENTACIÓN", nat:"Operacional (handling / FBO)", it:[
+  ["HDS-01","Error de peso y balance o de hoja de carga"],
+  ["HDS-02","Documentación de vuelo incompleta, errónea o entregada tarde"],
+  ["HDS-03","Información meteorológica o aeronáutica desactualizada o no transmitida"],
+  ["HDS-04","Error en el plan de vuelo, NOTAM o coordinación de slot"],
+  ["HDS-05","Registro de servicio o de atención incompleto o no firmado"]]},
+ {g:"FBO · PASAJEROS, TRIPULACIÓN Y EQUIPAJE", nat:"Operacional (handling / FBO)", it:[
+  ["FBO-01","Pasajero extraviado, no embarcado o conteo incorrecto"],
+  ["FBO-02","Pasajero con movilidad reducida sin asistencia adecuada"],
+  ["FBO-03","Emergencia médica de pasajero, tripulante o visitante"],
+  ["FBO-04","Equipaje extraviado, dañado, mal identificado o mal entregado"],
+  ["FBO-05","Documentación de pasajeros incompleta: migración, aduana, sanidad"],
+  ["FBO-06","Traslado de pasajeros o tripulación por ruta insegura o sin escolta"],
+  ["FBO-07","Aglomeración, desorden o falta de información en sala de espera"],
+  ["FBO-08","Demora o cambio de vuelo no comunicado al pasajero o al cliente"],
+  ["FBO-09","Acceso de persona no autorizada a área restringida o a la aeronave"],
+  ["FBO-10","Caída de pasajero en escalerilla, cinta o plataforma"]]},
+ {g:"FACTORES HUMANOS", nat:"Humano / factores humanos", it:[
+  ["HUM-01","Fatiga, jornada extendida o dotación insuficiente"],
+  ["HUM-02","Comunicación deficiente con cliente, torre, aeropuerto o entre turnos"],
+  ["HUM-03","Ausencia o uso incorrecto de equipo de protección personal"],
+  ["HUM-04","Atrapamiento, golpe por o caída de carga o equipo"],
+  ["HUM-05","Caída de persona a nivel o de altura"],
+  ["HUM-06","Distracción: uso de teléfono u otro dispositivo durante la operación"],
+  ["HUM-07","Personal sin instrucción o sin competencia acreditada para la tarea"],
+  ["HUM-08","Presión operacional que induce a omitir un procedimiento"]]},
+ {g:"AMBIENTAL Y NATURAL", nat:"Ambiental / natural (fauna, meteorología, FOD)", it:[
+  ["EWL-01","Fauna en el campo de vuelo o área de movimiento (aves, perros, otros)"],
+  ["ENV-01","Meteorología severa: lluvia, viento cruzado, tormenta eléctrica, calor extremo"],
+  ["ENV-02","Sismo o terremoto"],
+  ["ENV-03","Incendio en instalaciones, oficinas o área de GSE"],
+  ["ENV-04","Incendio en plataforma durante atención de aeronave u operación de GSE"],
+  ["ENV-05","Inundación, acumulación de agua o falla de drenaje"]]},
+ {g:"ORGANIZACIONAL Y DE GESTIÓN", nat:"Organizacional (procedimiento, gestión, documentación)", it:[
+  ["ORG-01","Procedimiento ausente, desactualizado o no divulgado"],
+  ["ORG-02","Ausencia de programa de mantenimiento del GSE"],
+  ["ORG-03","Documentación del equipo vencida: permiso, póliza, revisión técnica"],
+  ["ORG-04","Cambio no gestionado: nueva flota, nuevo cliente, nuevo personal clave"],
+  ["ORG-05","Supervisión insuficiente o ausencia de control en el puesto"],
+  ["ORG-06","Reporte de peligro no atendido o sin retroalimentación"],
+  ["ORG-07","Interfaz con cliente o aeropuerto sin acuerdo o desactualizada"],
+  ["ORG-08","Recursos insuficientes: personal, equipo, repuestos o financieros"],
+  ["ORG-09","Instrucción SMS vencida o no acreditada"]]},
+ {g:"SEGURIDAD DE LA AVIACIÓN · AVSEC", nat:"Seguridad / AVSEC", it:[
+  ["SEC-01","Amenaza de bomba o acto de interferencia ilícita"],
+  ["SEC-02","Objeto sospechoso o abandonado"],
+  ["SEC-03","Control de acceso deficiente o credencial usada indebidamente"],
+  ["SEC-04","Pasajero conflictivo, indisciplina o agresión"],
+  ["SEC-05","Sustracción, manipulación no autorizada de carga o equipaje"]]}
+];
+
+/* ===== MATRIZ 5x5 MSMS ===== */
+const MATRIZ = {
+  INTOLERABLE:['5A','5B','5C','4A','4B','3A'],
+  TOLERABLE:['5D','5E','4C','4D','3B','3C','2A','2B','1A'],
+  ACEPTABLE:['4E','3D','3E','2C','2D','2E','1B','1C','1D','1E']
+};
+const NIVEL = {
+  INTOLERABLE:'Ejecutivo Responsable — parada o mitigación inmediata; no se opera hasta reducir el riesgo.',
+  TOLERABLE:'Comité de Seguridad Operacional con aprobación del Ejecutivo Responsable (≤ 30 días).',
+  ACEPTABLE:'Coordinador de SMS con la gerencia del área — aceptable con monitoreo y registro.'
+};
+function tolDe(idx){
+  if(MATRIZ.INTOLERABLE.includes(idx))return'INTOLERABLE';
+  if(MATRIZ.TOLERABLE.includes(idx))return'TOLERABLE';
+  if(MATRIZ.ACEPTABLE.includes(idx))return'ACEPTABLE';
+  return'';
+}
+
+const $=s=>document.querySelector(s);
+const frm=$("#frm"),estado=$("#estado"),btn=$("#btnEnviar");
+let adjuntos=[],enviando=false;
+
+/* ===== Matriz visual ===== */
+(function pintarMatriz(){
+  const sev=['A','B','C','D','E'],probs=['5','4','3','2','1'];
+  let h='<div class="hd">P \\ S</div>'+sev.map(s=>`<div class="hd">${s}</div>`).join('');
+  probs.forEach(p=>{
+    h+=`<div class="hd">${p}</div>`;
+    sev.forEach(s=>{
+      const idx=p+s,t=tolDe(idx),cl=t==='INTOLERABLE'?'i':t==='TOLERABLE'?'t':'a';
+      h+=`<div class="${cl}" data-idx="${idx}">${idx}</div>`;
+    });
+  });
+  $("#mx").innerHTML=h;
+})();
+function actualizarRiesgo(){
+  const p=$("#probabilidad").value,s=$("#severidad").value;
+  document.querySelectorAll('#mx .hit').forEach(e=>e.classList.remove('hit'));
+  if(!p||!s){$("#rIdx").textContent="—";$("#rTol").textContent="—";$("#rTol").style.color="#0B3D6B";$("#rNiv").textContent="—";return;}
+  const idx=p+s,t=tolDe(idx);
+  $("#rIdx").textContent=idx;
+  $("#rTol").textContent=t||"—";
+  $("#rTol").style.color=t==='INTOLERABLE'?'#C0392B':t==='TOLERABLE'?'#B8860B':'#27AE60';
+  $("#rNiv").textContent=NIVEL[t]||"—";
+  const c=document.querySelector(`#mx [data-idx="${idx}"]`); if(c)c.classList.add('hit');
+}
+$("#probabilidad").addEventListener("change",actualizarRiesgo);
+$("#severidad").addEventListener("change",actualizarRiesgo);
+
+/* ===== Taxonomía ===== */
+function pintarTax(filtro){
+  const f=(filtro||"").toLowerCase().trim();
+  let h="";
+  TAXONOMIA.forEach(g=>{
+    const items=g.it.filter(i=>!f||i[0].toLowerCase().includes(f)||i[1].toLowerCase().includes(f)||g.g.toLowerCase().includes(f));
+    if(!items.length)return;
+    h+=`<div class="taxgrp"><b>${g.g}</b>`;
+    items.forEach(i=>{h+=`<div class="taxitem" data-c="${i[0]}" data-n="${i[1].replace(/"/g,'&quot;')}" data-nat="${g.nat.replace(/"/g,'&quot;')}"><code>${i[0]}</code><span>${i[1]}</span></div>`;});
+    h+="</div>";
+  });
+  $("#taxLista").innerHTML=h||'<p style="font-size:13px;color:#6B7785">Sin resultados. Pruebe otra palabra.</p>';
+  document.querySelectorAll(".taxitem").forEach(el=>{
+    el.addEventListener("click",()=>{
+      const c=el.dataset.c,n=el.dataset.n,nat=el.dataset.nat;
+      $("#taxonomiaCodigo").value=c;$("#taxonomiaNombre").value=n;
+      $("#taxSel").classList.remove("hidden");
+      $("#taxSel").innerHTML=`<b>Peligro seleccionado:</b> <code>${c}</code> — ${n}<br><small style="color:#6B7785">Naturaleza: ${nat}</small>`;
+      const sel=$("#tipoPeligro");
+      if([...sel.options].some(o=>o.value===nat))sel.value=nat;
+      const d=$("#descripcion");
+      if(d.value.trim().length<5)d.value=`[${c}] ${n}. `;
+      $("#cnt").textContent=d.value.length;
+      cerrarTax();
+      $("#taxSel").scrollIntoView({behavior:"smooth",block:"center"});
+    });
+  });
+}
+function abrirTax(){pintarTax("");$("#taxBusc").value="";$("#ovTax").classList.add("on");$("#taxBusc").focus();}
+function cerrarTax(){$("#ovTax").classList.remove("on");}
+$("#btnTax").addEventListener("click",abrirTax);
+$("#btnTax2").addEventListener("click",abrirTax);
+$("#btnCerrarTax").addEventListener("click",cerrarTax);
+$("#ovTax").addEventListener("click",e=>{if(e.target.id==="ovTax")cerrarTax();});
+$("#taxBusc").addEventListener("input",e=>pintarTax(e.target.value));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrarTax();});
+
+/* ===== Interfaz dinámica ===== */
+function pintarOpts(c){c.querySelectorAll(".opt").forEach(o=>o.addEventListener("click",()=>{
+  c.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));o.classList.add("sel");
+  o.querySelector("input").checked=true;refrescar();}));}
+pintarOpts($("#optsTipo"));pintarOpts($("#optsOrigen"));
+const vTipo=()=>frm.querySelector('input[name=tipo]:checked').value;
+const vOrigen=()=>frm.querySelector('input[name=origen]:checked').value;
+function refrescar(){
+  const t=vTipo(),o=vOrigen();
+  $("#avisoObl").classList.toggle("hidden",t!=="OBLIGATORIO");
+  $("#blkObl").classList.toggle("hidden",t!=="OBLIGATORIO");
+  $("#wrapAnon").classList.toggle("hidden",t==="OBLIGATORIO");
+  if(t==="OBLIGATORIO")$("#anonimo").checked=false;
+  $("#camposId").classList.toggle("hidden",$("#anonimo").checked&&t==="VOLUNTARIO");
+  $("#wrapCi").classList.toggle("hidden",o!=="INTERNO");
+  $("#wrapSup").classList.toggle("hidden",o!=="INTERNO");
+  $("#wrapEmpresa").classList.toggle("hidden",o!=="CLIENTE");
+  $("#lblCargo").innerHTML=(o==="INTERNO"?"Cargo / área":"Condición")+' <span class="req">*</span>';
+  const s=$("#cargo"),a=s.value;
+  s.innerHTML='<option value="">— Seleccione —</option>'+CARGOS[o].map(c=>`<option>${c}</option>`).join("");
+  if(CARGOS[o].includes(a))s.value=a;
+}
+$("#anonimo").addEventListener("change",refrescar);refrescar();
+$("#descripcion").addEventListener("input",e=>$("#cnt").textContent=e.target.value.length);
+
+$("#adjuntos").addEventListener("change",async e=>{
+  adjuntos=[];const files=[...(e.target.files||[])],av=[];let tot=0;
+  for(const f of files.slice(0,CONFIG.MAX_ARCHIVOS)){
+    if(f.size>CONFIG.MAX_BYTES_ARCHIVO){av.push(`"${f.name}" excede 1,5 MB.`);continue;}
+    if(tot+f.size>CONFIG.MAX_BYTES_TOTAL){av.push(`"${f.name}" excede el total de 4 MB.`);continue;}
+    tot+=f.size;
+    const b=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(",")[1]);fr.readAsDataURL(f);});
+    adjuntos.push({nombre:f.name,mime:f.type||"application/octet-stream",tamano:f.size,data:b});
+  }
+  if(files.length>CONFIG.MAX_ARCHIVOS)av.push(`Solo se admiten ${CONFIG.MAX_ARCHIVOS} archivos.`);
+  $("#listaArchivos").innerHTML=adjuntos.map(a=>`• ${a.nombre} (${(a.tamano/1024).toFixed(0)} KB)`).join("<br>")+(av.length?`<br><span style="color:#C0392B">${av.join("<br>")}</span>`:"");
+});
+
+/* ===== ENVÍO: Worker (2.º hilo) + fallback iframe para file:// ===== */
+const WSRC=`self.onmessage=async function(ev){var d=ev.data;try{var r=await fetch(d.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d.payload),redirect:'follow'});var t=await r.text();var j=null;try{j=JSON.parse(t);}catch(e){j={ok:r.ok,raw:t.slice(0,300)};}self.postMessage({ok:!!(j&&j.ok===true),data:j});}catch(e){self.postMessage({ok:false,error:String(e)});}};`;
+function porWorker(p){return new Promise(res=>{
+  let w;try{w=new Worker(URL.createObjectURL(new Blob([WSRC],{type:"application/javascript"})));}catch(e){return res({ok:false,error:"worker-no-disponible"});}
+  const t=setTimeout(()=>{try{w.terminate()}catch(e){};res({ok:false,error:"timeout"});},CONFIG.TIMEOUT_MS);
+  w.onmessage=e=>{clearTimeout(t);try{w.terminate()}catch(e){};res(e.data);};
+  w.onerror=()=>{clearTimeout(t);try{w.terminate()}catch(e){};res({ok:false,error:"worker-error"});};
+  w.postMessage({url:CONFIG.ENDPOINT,payload:p});
+});}
+function porFetch(p){return new Promise(res=>{
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),CONFIG.TIMEOUT_MS);
+  fetch(CONFIG.ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p),signal:c.signal,redirect:"follow"})
+   .then(r=>r.text()).then(x=>{clearTimeout(t);let j=null;try{j=JSON.parse(x)}catch(e){j={ok:false}};res({ok:!!(j&&j.ok===true),data:j});})
+   .catch(e=>{clearTimeout(t);res({ok:false,error:String(e)});});
+});}
+function porIframe(p){return new Promise(res=>{
+  const nm="rws_sink_"+Date.now();
+  const ifr=document.createElement("iframe");ifr.name=nm;ifr.style.display="none";document.body.appendChild(ifr);
+  const f=document.createElement("form");f.method="POST";f.action=CONFIG.ENDPOINT;f.target=nm;f.enctype="text/plain";f.style.display="none";
+  const i=document.createElement("input");i.type="hidden";i.name=JSON.stringify(p);i.value="";
+  f.appendChild(i);document.body.appendChild(f);
+  let done=false;
+  const fin=via=>{if(done)return;done=true;try{f.remove()}catch(e){};setTimeout(()=>{try{ifr.remove()}catch(e){}},1500);res({ok:true,data:{ok:true,id:p.id,via:via}});};
+  ifr.onload=()=>fin("iframe-confirmado");
+  setTimeout(()=>fin("iframe-sin-lectura"),20000);
+  f.submit();
+});}
+async function enviar(p){
+  const esFile = location.protocol === "file:";
+  let r = esFile ? {ok:false, error:"Página abierta como archivo local (file://)"} : await porWorker(p);
+  if(!r.ok && !esFile) r = await porFetch(p);
+  if(!r.ok){
+    // Envío alterno: el navegador no puede leer la respuesta, NO se declara éxito.
+    try{ await porIframe(p); }catch(e){}
+    return {ok:false, error:"El servidor no confirmó la recepción. Causas probables: (1) doPost no existe en Apps Script o no se publicó una Nueva versión del despliegue; (2) CONFIG.ENDPOINT incorrecto. Ejecute la prueba GET del endpoint y verifique que responda 'Servicio ACTIVO'. Su reporte quedó guardado para reintento."};
+  }
+  return r;   // ok:true solo si el servidor devolvió JSON {ok:true}
+}
+
+/* ===== Utilidades ===== */
+function genId(t){const d=new Date(),p=n=>String(n).padStart(2,"0");
+  return `RWS-${t==="OBLIGATORIO"?"OBL":"VOL"}-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${Math.random().toString(36).slice(2,6).toUpperCase()}`;}
+function mostrar(c,h){estado.className=c;estado.innerHTML=h;}
+function recolectar(){
+  const o={};for(const[k,v]of new FormData(frm).entries())if(k!=="adjuntos")o[k]=typeof v==="string"?v.trim():v;
+  o.tipo=vTipo();o.origen=vOrigen();
+  o.anonimo=($("#anonimo").checked&&o.tipo==="VOLUNTARIO")?"SI":"NO";
+  if(o.anonimo==="SI")["nombre","ci","empresa","cargo","correo","telefono","supervisor"].forEach(k=>o[k]="");
+  o.veraz=$("#veraz").checked?"SI":"NO";o.acepto=$("#acepto").checked?"SI":"NO";
+  o.indiceRiesgo=(o.probabilidad&&o.severidad)?o.probabilidad+o.severidad:"";
+  o.tolerabilidad=tolDe(o.indiceRiesgo);o.nivelGestion=NIVEL[o.tolerabilidad]||"";
+  o.adjuntos=adjuntos;o.via=location.protocol==="file:"?"formulario local (iframe)":"formulario web";
+  o.enviadoLocal=new Date().toISOString();o.empresa=o.empresa||"";
+  return o;
+}
+function validar(o){const f=[];
+  if(o.anonimo!=="SI"){if(!o.nombre)f.push("Nombre y apellido");
+    if(o.origen==="INTERNO"&&!o.ci)f.push("Cédula de identidad");
+    if(!o.cargo)f.push(o.origen==="INTERNO"?"Cargo / área":"Condición");}
+  if(!o.fechaHora)f.push("Fecha y hora del suceso");
+  if(!o.ubicacion)f.push("Ubicación");
+  if(!o.descripcion||o.descripcion.length<30)f.push("Descripción (mínimo 30 caracteres)");
+  if(!o.consecuencia)f.push("Consecuencia observada o potencial");
+  if(o.tipo==="OBLIGATORIO"&&!o.clasificacion)f.push("Clasificación del suceso");
+  if(o.veraz!=="SI")f.push("Declaración de veracidad");
+  if(o.acepto!=="SI")f.push("Autorización de tratamiento de datos");
+  if(o.correo&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(o.correo))f.push("Correo electrónico válido");
+  return f;}
+function pend(p){try{const a=JSON.parse(localStorage.getItem("rws_pend")||"[]");a.push(p);localStorage.setItem("rws_pend",JSON.stringify(a.slice(-10)));}catch(e){}$("#btnReintentar").style.display="inline-block";}
+
+frm.addEventListener("submit",async e=>{
+  e.preventDefault();if(enviando)return;if(frm.website.value)return;
+  const d=recolectar(),f=validar(d);
+  if(f.length){mostrar("err","<b>Faltan datos obligatorios:</b><br>• "+f.join("<br>• "));estado.scrollIntoView({behavior:"smooth",block:"center"});return;}
+  if(!CONFIG.ENDPOINT||CONFIG.ENDPOINT.startsWith("PEGAR_AQUI")){mostrar("err","<b>Canal no configurado.</b> Defina CONFIG.ENDPOINT con la URL /exec del Web App.");return;}
+  d.id=genId(d.tipo);enviando=true;btn.disabled=true;
+  btn.innerHTML='<span class="spinner"></span>ENVIANDO EN SEGUNDO PLANO…';
+  mostrar("load","Enviando su reporte. La interfaz sigue disponible: el envío no bloquea la página.");
+  $("#acuse").classList.add("hidden");
+  const r=await enviar(d);
+  enviando=false;btn.disabled=false;btn.innerHTML="ENVIAR REPORTE";
+  if(r.ok){
+    try{localStorage.removeItem("rws_pend")}catch(e){}
+    $("#btnReintentar").style.display="none";
+    $("#acuseId").textContent=(r.data&&r.data.id)||d.id;
+    const viaIframe=r.data&&String(r.data.via||"").startsWith("iframe");
+    $("#acuseMeta").innerHTML=`Tipo: <b>${d.tipo}</b> · Origen: <b>${d.origen}</b>${d.indiceRiesgo?` · Índice preliminar: <b>${d.indiceRiesgo} ${d.tolerabilidad}</b>`:""}<br>Recibido: ${new Date().toLocaleString("es-VE")} · Destino: ${CONFIG.DESTINO_VISIBLE}. Retroalimentación ≤ 15 días hábiles${d.anonimo==="SI"?" (anónimo: sin retroalimentación individual)":""}.`;
+    $("#acuse").classList.remove("hidden");
+    mostrar("ok",viaIframe
+      ? "<b>Reporte despachado.</b> Se envió por el canal alterno (página abierta como archivo local). El correo fue despachado, pero el navegador no puede leer la confirmación. Para confirmación completa, abra esta página desde <b>http://localhost</b>."
+      : "<b>Reporte enviado y confirmado.</b> Gracias por contribuir a la seguridad operacional. Conserve el número de acuse.");
+    $("#acuse").scrollIntoView({behavior:"smooth",block:"center"});
+    frm.reset();adjuntos=[];$("#listaArchivos").innerHTML="";$("#cnt").textContent="0";
+    $("#taxSel").classList.add("hidden");$("#taxonomiaCodigo").value="";$("#taxonomiaNombre").value="";
+    actualizarRiesgo();refrescar();
+  }else{
+    pend(d);
+    mostrar("err",`<b>No se pudo despachar el envío.</b> ${r.error||"Revise su conexión."}<br>Su reporte quedó guardado en este dispositivo. Use <b>Reintentar envío pendiente</b>. No se pierde la información.`);
+    estado.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+});
+$("#btnReintentar").addEventListener("click",async()=>{
+  let a=[];try{a=JSON.parse(localStorage.getItem("rws_pend")||"[]")}catch(e){}
+  if(!a.length){mostrar("load","No hay reportes pendientes.");return;}
+  mostrar("load",`Reintentando ${a.length} reporte(s)…`);const rest=[];
+  for(const p of a){const r=await enviar(p);if(!r.ok)rest.push(p);}
+  try{localStorage.setItem("rws_pend",JSON.stringify(rest))}catch(e){}
+  if(!rest.length){$("#btnReintentar").style.display="none";mostrar("ok","<b>Reportes pendientes despachados.</b>");}
+  else mostrar("err",`Quedan ${rest.length} reporte(s) sin despachar.`);
+});
+$("#btnLimpiar").addEventListener("click",()=>setTimeout(()=>{
+  adjuntos=[];$("#listaArchivos").innerHTML="";$("#cnt").textContent="0";
+  estado.className="";estado.style.display="none";$("#acuse").classList.add("hidden");
+  $("#taxSel").classList.add("hidden");$("#taxonomiaCodigo").value="";$("#taxonomiaNombre").value="";
+  actualizarRiesgo();refrescar();},0));
+try{if(JSON.parse(localStorage.getItem("rws_pend")||"[]").length)$("#btnReintentar").style.display="inline-block"}catch(e){}
+</script>
+</body>
+</html>
